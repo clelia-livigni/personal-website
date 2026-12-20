@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(open site/index.html)",
+      "Bash(open -a \"Google Chrome\" site/index.html)",
+      "Bash(open -a Safari site/index.html)",
+      "Bash(open -a Firefox site/index.html)",
+      "Bash(open site/files/:*)",
+      "Bash(open https://clelia-livigni.github.io/personal-website/)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git fetch)",
+      "Bash(git remote -v)",
+      "Bash(git config user.name)",
+      "Bash(git config user.email)",
+      "Bash(gh auth status)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run watch:*)"
+    ],
+    "ask": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(git reset:*)",
+      "Bash(git revert:*)",
+      "Bash(git restore:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git rm:*)",
+      "Bash(git mv:*)",
+      "Bash(git branch:*)",
+      "Bash(git tag:*)",
+      "Bash(git clean:*)",
+      "Bash(git remote:*)",
+      "Bash(git config:*)",
+      "Bash(git -C:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push *+*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -f:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh api:*)"
+    ]
+  }
+}
