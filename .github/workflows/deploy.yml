@@ -1,0 +1,71 @@
+# Publishes the contents of site/ to GitHub Pages on every push to main that touches site/.
+# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Check links
+        working-directory: site
+        run: |
+          set -euo pipefail
+          missing=0
+          fail() { echo "::error file=site/index.html::$1"; missing=1; }
+
+          # Every local href/src must point to an existing file inside site/.
+          for ref in $(grep -oE '(href|src)="[^"]*"' index.html | sed -E 's/^(href|src)="(.*)"$/\2/' | sort -u); do
+            case "$ref" in
+              ""|\#*|mailto:*|tel:*|http://*|https://*) continue ;;
+              //*) fail "Protocol-relative link not allowed (use https://): $ref" ;;
+              /*)  fail "Absolute path not allowed (the site lives in a sub-folder; use a relative path): $ref" ;;
+              *)
+                file="${ref%%[?#]*}"
+                path=$(printf '%b' "${file//%/\\x}")
+                [ -e "$path" ] || fail "Missing file referenced in index.html: $ref"
+                ;;
+            esac
+          done
+
+          # Every in-page link (#something) must match an id on the page.
+          for id in $(grep -oE 'href="#[^"]+"' index.html | sed -E 's/^href="#(.*)"$/\1/' | sort -u); do
+            grep -q "id=\"$id\"" index.html || fail "Menu/link points to a section that does not exist: #$id"
+          done
+
+          exit $missing
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site/ folder
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
