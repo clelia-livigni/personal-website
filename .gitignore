@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local AI-tool state (never commit)
+.omc/
+.claude/settings.local.json
+.claude/worktrees/
+logs/
