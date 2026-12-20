@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Background Options — Clelia Li Vigni</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        background: #e8e5dd;
+        color: #17201c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .toolbar {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 72px;
+        padding: 12px 24px;
+        background: rgba(232, 229, 221, 0.96);
+        border-bottom: 1px solid #bbb6aa;
+        backdrop-filter: blur(14px);
+      }
+
+      .toolbar p {
+        margin: 0;
+      }
+
+      .toolbar-title {
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .toolbar-note {
+        margin-top: 3px !important;
+        color: #626961;
+        font-size: 12px;
+      }
+
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        padding: 9px 12px;
+        color: #17201c;
+        background: #f6f4ee;
+        border: 1px solid #bbb6aa;
+        border-radius: 999px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+      }
+
+      button:hover,
+      button:focus-visible,
+      button[aria-pressed="true"] {
+        color: #f6f4ee;
+        background: #17201c;
+        border-color: #17201c;
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100vh;
+        padding-top: 72px;
+        background: #f2eee4;
+        border: 0;
+      }
+
+      @media (max-width: 720px) {
+        .toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          padding-block: 14px;
+        }
+
+        iframe {
+          padding-top: 128px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div>
+        <p class="toolbar-title">Choose a background</p>
+        <p class="toolbar-note">The website updates immediately.</p>
+      </div>
+      <div class="options" aria-label="Background options">
+        <button type="button" data-palette="ivory" aria-pressed="true">Warm ivory</button>
+        <button type="button" data-palette="sage" aria-pressed="false">Soft sage</button>
+        <button type="button" data-palette="navy" aria-pressed="false">Deep navy</button>
+      </div>
+    </header>
+
+    <iframe id="preview" title="Website background preview" src="website-preview.html"></iframe>
+
+    <script>
+      const palettes = {
+        ivory: {
+          bg: "#f2eee4",
+          panel: "#e3dcca",
+          panelLight: "#d7cfbd",
+          ink: "#1b2420",
+          muted: "#596861",
+          line: "#c1baa9",
+          lime: "#657f22",
+          cyan: "#087e75",
+          orange: "#b64a2d",
+          intro: "#35443d",
+          header: "rgba(242, 238, 228, 0.92)",
+          footer: "#e7e1d5",
+        },
+        sage: {
+          bg: "#dbe3d8",
+          panel: "#cbd5c7",
+          panelLight: "#b9c7b4",
+          ink: "#1e2b25",
+          muted: "#56665c",
+          line: "#9dad9a",
+          lime: "#4d6819",
+          cyan: "#1a6f6b",
+          orange: "#a94831",
+          intro: "#384940",
+          header: "rgba(219, 227, 216, 0.92)",
+          footer: "#ccd7c8",
+        },
+        navy: {
+          bg: "#071522",
+          panel: "#0d1e2d",
+          panelLight: "#142736",
+          ink: "#eef5f5",
+          muted: "#91a5ad",
+          line: "#2d4351",
+          lime: "#b6f43d",
+          cyan: "#5be7de",
+          orange: "#ff7958",
+          intro: "#c4ced0",
+          header: "rgba(7, 21, 34, 0.88)",
+          footer: "#06111c",
+        },
+      };
+
+      const preview = document.querySelector("#preview");
+      const buttons = [...document.querySelectorAll("button[data-palette]")];
+
+      function applyPalette(name) {
+        const palette = palettes[name];
+        const frameDocument = preview.contentDocument;
+
+        if (!frameDocument) return;
+
+        const style = frameDocument.querySelector("#background-option-style") ||
+          frameDocument.createElement("style");
+        style.id = "background-option-style";
+        style.textContent = `
+          :root {
+            --bg: ${palette.bg};
+            --panel: ${palette.panel};
+            --panel-light: ${palette.panelLight};
+            --ink: ${palette.ink};
+            --muted: ${palette.muted};
+            --line: ${palette.line};
+            --lime: ${palette.lime};
+            --cyan: ${palette.cyan};
+            --orange: ${palette.orange};
+          }
+          .site-header { background: ${palette.header}; }
+          .intro { color: ${palette.intro}; }
+          .hero-meta { background: linear-gradient(145deg, ${palette.panel}, ${palette.bg}); }
+          .site-footer { background: ${palette.footer}; }
+        `;
+
+        frameDocument.head.append(style);
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.palette === name));
+        });
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => applyPalette(button.dataset.palette));
+      });
+
+      preview.addEventListener("load", () => applyPalette("ivory"));
+    </script>
+  </body>
+</html>
