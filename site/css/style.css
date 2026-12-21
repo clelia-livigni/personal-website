@@ -247,6 +247,17 @@ nav a.is-active {
   border: 1px solid var(--line);
 }
 
+.hero-photo {
+  margin: -28px -28px 26px;
+  overflow: hidden;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-meta::before,
 .hero-meta::after {
   position: absolute;
@@ -721,6 +732,10 @@ footer {
     grid-column: 1 / -1;
   }
 
+  .hero-photo {
+    grid-column: 1 / -1;
+  }
+
   .hero-meta p:not(.meta-title) {
     margin-top: 8px;
   }
@@ -786,6 +801,10 @@ footer {
   .hero-meta {
     grid-template-columns: 1fr;
     padding: 22px;
+  }
+
+  .hero-photo {
+    margin: -22px -22px 26px;
   }
 
   .section {
