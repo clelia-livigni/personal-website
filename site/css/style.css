@@ -528,8 +528,19 @@ html.reveal-enabled .section.reveal.is-visible {
 
 .project-copy > p:not(.project-title) {
   margin: 0 0 30px;
-  color: var(--muted);
+  color: #ffffff;
   line-height: 1.7;
+}
+
+.project-copy > .data-link {
+  margin-top: 0;
+  padding-top: 30px;
+}
+
+.data-link a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 dl {
@@ -557,6 +568,11 @@ dt {
 dd {
   margin: 0;
   font-size: 13px;
+}
+
+.project-copy dt,
+.project-copy dd {
+  color: #ffffff;
 }
 
 .project-list {
